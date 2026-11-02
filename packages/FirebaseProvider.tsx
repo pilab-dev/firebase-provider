@@ -8,13 +8,33 @@ import { User, getAuth } from 'firebase/auth';
 export const firebaseContext = createContext<FirebaseContextHolder | null>(null);
 
 type FirebaseContextHolder = {
+    /**
+     * The current user
+     */
     user?: User | null;
+
+    /**
+     * Whether the user is authenticated
+     */
     isAuthenticated: boolean;
+
+    /**
+     * The ID token of the current user
+     */
     idToken?: string;
+
+    /**
+     * The Firebase app
+     */
     app?: FirebaseApp;
 }
 
 type Props = {
+    /**
+     * The Firebase app
+     * @default undefined
+     * @see https://firebase.google.com/docs/web/setup
+     */
     app?: FirebaseApp
 }
 
